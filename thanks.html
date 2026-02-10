@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Merci | Chic Chop</title>
+    <style>
+        body { background: #0a0a0a; color: white; text-align: center; font-family: 'Cairo', sans-serif; padding-top: 100px; }
+        .icon { font-size: 80px; color: #25d366; margin-bottom: 20px; }
+        h1 { color: #d4af37; }
+        .btn { display: inline-block; padding: 15px 30px; background: #ff007f; color: white; text-decoration: none; border-radius: 50px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="icon">✅</div>
+    <h1>Merci pour votre confiance!</h1>
+    <p>Vous allez être redirigé vers notre WhatsApp pour confirmer la commande...</p>
+    <a id="waLink" href="#" class="btn">Cliquer ici si vous n'êtes pas redirigé</a>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const phone = urlParams.get('phone') || "213540455441";
+        const product = urlParams.get('product') || "Produit";
+        const waUrl = `https://wa.me/${phone}?text=Bonjour, je souhaite commander : ${product}`;
+        
+        document.getElementById('waLink').href = waUrl;
+        setTimeout(() => { window.location.href = waUrl; }, 2000); // تحويل تلقائي بعد ثانيتين
+    </script>
+</body>
+</html>

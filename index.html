@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chic-Chop-dz</title>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Amiri:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CHIC<span>CHOP</span></div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#">Accueil</a></li>
+            <li><a href="#products">Produits</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="logo-wrapper">
+            <img class="logo-rotating" src="./logo chic chop.jpg" alt="Chic Chop Logo">
+        </div>
+
+        <div class="hamburger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div data-aos="zoom-in">
+            <h1>CHIC CHOP</h1><br>
+            <p>L'élégance et la beauté suprême à Aïn Tedles, Mostaganem.</p><br>
+            <a href="#products" class="btn-gold">Découvrir</a><br>
+        </div>
+    </header>
+    <!-- etoile de sold-->
+    <a href="#sales" class="promo-badge" id="promoBadge">
+        SOLDE
+    </a>
+    <section class="sales-section" id="sales">
+        <div class="promo-banner" data-aos="zoom-in"> 🔥 OFFRE SPÉCIALE : -50% 🔥 </div>
+        <h2 class="section-title">Vente Flash</h2>
+        <div class="sales-grid" id="dynamicSalesGrid"></div>
+    </section>
+    <section id="normal-products" style="padding: 40px 20px;">
+        <h2 class="section-title" data-aos="fade-up">Nouvelle Collection</h2>
+        <div id="normalProductsGrid" class="sales-grid"></div>
+    </section>
+
+    <div class="admin-control-trigger" onclick="openAdmin()">
+        <i class="fas fa-user-shield"></i>
+        <span>ADMIN</span>
+    </div>
+
+    <div id="adminPanel" class="admin-popup">
+        <div class="admin-content" style="max-height: 80vh; overflow-y: auto;">
+            <h3><i class="fas fa-plus-circle"></i> Ajouter un Produit Soldé</h3>
+            <hr style="border: 0.5px solid #d4af37; margin-bottom: 20px;">
+
+            <label>Image du produit:</label>
+            <input type="file" id="prodImage" accept="image/*">
+
+            <label>Nom du produit:</label>
+            <input type="text" id="prodName" placeholder="Ex: Parfum Luxe">
+
+            <label>Prix Original (DA):</label>
+            <input type="number" id="prodOldPrice" placeholder="Ex: 5000">
+
+            <label>Nouveau Prix (DA):</label>
+            <input type="number" id="prodNewPrice" placeholder="Ex: 2500">
+
+            <label>Remise (%):</label>
+            <input type="text" id="prodDiscount" placeholder="Ex: -50%">
+            <label>Type de produit :</label>
+            <select id="prodCategory"
+                style="width:100%; padding:10px; margin-bottom:10px; background:#000; color:#fff; border:1px solid #333;">
+                <option value="normal">Produit Normal (منتج عادي)</option>
+                <option value="sale">Produit en Solde (منتج مخفض)</option>
+            </select>
+            <div class="admin-buttons">
+                <button onclick="addNewProduct()" class="save-btn">Ajouter</button>
+                <button onclick="closeAdmin()" class="close-btn">Mode Suppression</button>
+                <button onclick="logoutAdmin()"
+                    style="background:red; color:white; border:none; padding:10px; margin-top:10px; width:100%; border-radius:5px; cursor:pointer;">Quitter
+                    l'administration</button>
+            </div>
+
+            <div style="margin-top: 30px; padding-top: 20px; border-top: 2px dashed #333;">
+                <h4 style="color: #d4af37; margin-bottom: 10px;"><i class="fas fa-lock"></i> Sécurité</h4>
+                <label>Nouveau mot de passe:</label>
+                <input type="password" id="newAdminPass" placeholder="Nouveau code">
+                <button onclick="changePassword()"
+                    style="background:#444; color:white; border:none; padding:10px; width:100%; border-radius:5px; cursor:pointer; margin-top:5px;">
+                    Changer le mot de passe
+                </button>
+            </div>
+
+            <button onclick="closeAdmin()" class="close-btn"
+                style="width:100%; margin-top: 20px; background:#888;">Fermer</button>
+        </div>
+    </div>
+    <section id="normal-products" style="padding: 40px 20px;">
+        <h2 style="text-align: center; color: #333; margin-bottom: 30px;">Nos Produits</h2>
+        <div id="normalProductsGrid" class="products-grid">
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="location-info" data-aos="fade-up">
+            <h3><i class="fas fa-map-marker-alt"></i> Aïn Tedles, Mostaganem</h3>
+        </div>
+
+        <div class="contact-grid">
+            <a href="https://www.facebook.com/chic.shop.27/" class="contact-card c-fb" data-aos="flip-left">
+                <i class="fab fa-facebook-f"></i>
+                <span>Facebook</span>
+            </a>
+            <a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2Fchic_shop270%3Figsh%3Dbm9qMXdxYzFrYWo2%26utm_source%3Dqr%26fbclid%3DIwZXh0bgNhZW0CMTAAYnJpZBExMXc0RlV5Zk82dlJybW0wZHNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR48mRQvvtkTn44JMijwVWsLWIQH7j4LqGWo0NpzgHRvgv3rEDdj95e0bhl9XQ_aem_bVx5KWKUhEoPvCXs8AVUZw&h=AT0_ljoNckeswGuejKEOyxfYyYvnDjtG1tBbkgoN0iIq4LzM0OQWyoLH4cCmoN3sM9wHBa9GIQRdmDxU92C25qdTj__D0ux4t_P2qO2CXNtZdbi82lX5gDQ_4NK8BE8amWdO"
+                class="contact-card c-ig" data-aos="flip-left" data-aos-delay="100">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram</span>
+            </a>
+            <a href="https://wa.me/213540455441" class="contact-card c-wa" data-aos="flip-left" data-aos-delay="200">
+                <i class="fab fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <a href="mailto:contact@chicchop.com" class="contact-card c-ml" data-aos="flip-left" data-aos-delay="300">
+                <i class="fas fa-envelope"></i>
+                <span>E-mail</span>
+            </a>
+        </div>
+        <div class="map-container" data-aos="zoom-in">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2357.8731487673526!2d0.2937088!3d35.9985417!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12821ff63d8e786f%3A0xa8f50ac709ed22a8!2sChic%20shop%20cosm%C3%A9tique!5e1!3m2!1sfr!2sdz!4v1770583802553!5m2!1sfr!2sdz"
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <p class="copy">&copy; 2026 CHIC CHOP - Tous droits réservés.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="./script.js"></script>
+</body>
+
+</html>
